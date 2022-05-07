@@ -28,10 +28,23 @@ now upload jar file to s3 bucket from target folder
 aws s3 cp devops-weekend-session-0.0.1-SNAPSHOT.jar s3://bcreddy-devops-weekend-session
 now check the s3 bucket updated successfully or not . 
 
-
-
 add the application port in the security group
 http://54.82.110.155:33333/listallcustomers
+
+
+step3:build the docker image 
+sudo yum install docker
+sudo service docker start
+sudo service docker status
+sudo chmod 777 /var/run/docker.sock
+docker build -t chinnareddaiah/devops-weekend-session:v1 .
+docker login -u chinnareddaiah
+docker push chinnareddaiah/devops-weekend-session:v1
+docker container run --name=demo-pp -p 33333:33333 -d chinnareddaiah/devops-weekend-session:v1
+docker container logs cbfa4d8839ce
+
+docker pull chinnareddaiah/devops-weekend-session:v1
+
 
 
 
