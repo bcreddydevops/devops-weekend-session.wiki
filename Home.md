@@ -16,6 +16,20 @@ mvn clean install
 cd target/
 java -jar devops-weekend-session-0.0.1-SNAPSHOT.jar
 
+step2: push artifact to s3 bucket 
+create bucket bcreddy-devops-weekend-session
+
+we need permission form ec2 to s3 for the we need to create iam role 
+ex:ec2-s3-role once its created 
+you have to attach to ec2
+select server->actions->security->modify iam role
+
+now upload jar file to s3 bucket from target folder 
+aws s3 cp devops-weekend-session-0.0.1-SNAPSHOT.jar s3://bcreddy-devops-weekend-session
+now check the s3 bucket updated successfully or not . 
+
+
+
 add the application port in the security group
 http://54.82.110.155:33333/listallcustomers
 
