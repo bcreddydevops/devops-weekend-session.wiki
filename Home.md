@@ -28,6 +28,9 @@ now upload jar file to s3 bucket from target folder
 aws s3 cp devops-weekend-session-0.0.1-SNAPSHOT.jar s3://bcreddy-devops-weekend-session
 now check the s3 bucket updated successfully or not . 
 
+#To pull the image the from s3 project to vm
+s3://bcreddy-devops-weekend-session/devops-weekend-session-0.0.1-SNAPSHOT.jar
+
 add the application port in the security group
 http://54.82.110.155:33333/listallcustomers
 
